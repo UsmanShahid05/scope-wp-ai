@@ -1,9 +1,7 @@
 import Link from 'next/link'
-import { auth } from '@clerk/nextjs'
+import { SignedIn, SignedOut } from '@clerk/nextjs'
 
-export default async function HomePage() {
-  const { userId } = auth()
-
+export default function HomePage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-[calc(100vh-120px)] px-4">
       <div className="max-w-2xl text-center">
@@ -24,31 +22,33 @@ export default async function HomePage() {
         </p>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-          {!userId ? (
-            <>
-              <Link
-                href="/sign-up"
-                className="px-8 py-3 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition-colors"
-              >
-                Get Started
-              </Link>
-              <Link
-                href="/sign-in"
-                className="px-8 py-3 border border-primary-600 text-primary-600 rounded-lg font-semibold hover:bg-primary-50 transition-colors"
-              >
-                Sign In
-              </Link>
-            </>
-          ) : (
+        <SignedOut>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+            <Link
+              href="/sign-up"
+              className="px-8 py-3 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition-colors"
+            >
+              Get Started
+            </Link>
+            <Link
+              href="/sign-in"
+              className="px-8 py-3 border border-primary-600 text-primary-600 rounded-lg font-semibold hover:bg-primary-50 transition-colors"
+            >
+              Sign In
+            </Link>
+          </div>
+        </SignedOut>
+
+        <SignedIn>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Link
               href="/dashboard"
               className="px-8 py-3 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition-colors"
             >
               Go to Dashboard
             </Link>
-          )}
-        </div>
+          </div>
+        </SignedIn>
 
         {/* Features Section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-12 border-t border-neutral-200">

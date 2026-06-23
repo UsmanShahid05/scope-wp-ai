@@ -1,0 +1,145 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User model - synced with Clerk
+model User {
+  id        String   @id @unique
+  clerkId   String   @unique
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  projects  Project[]
+  apiUsage  ApiUsage[]
+  apiKeys   ApiKey[]
+  subscription Subscription?
+
+  @@map("users")
+}
+
+// Project model - represents a user's project
+model Project {
+  id                  String    @id @default(cuid())
+  userId              String
+  name                String
+  description         String?
+  websiteType         String    @default("business") // business, agency, portfolio, ecommerce, etc.
+  currentBlueprintId  String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  // Relations
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  blueprint           Blueprint?
+  projectFiles        ProjectFile[]
+  generations         Generation[]
+
+  @@index([userId])
+  @@map("projects")
+}
+
+// Blueprint model - stores project structure analysis (MVP: current only, no versioning)
+model Blueprint {
+  id              String    @id @default(cuid())
+  projectId       String    @unique
+  blueprintJson   Json      // Stores complete blueprint structure
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  // Relations
+  project         Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  generations     Generation[]
+
+  @@map("blueprints")
+}
+
+// ProjectFile model - stores uploaded files (for future use in Batch 8)
+model ProjectFile {
+  id        String    @id @default(cuid())
+  projectId String
+  fileName  String
+  fileType  String    // "scope", "mockup", etc.
+  fileSize  Int
+  s3Key     String?   // For Phase 8 when we add S3
+  createdAt DateTime  @default(now())
+
+  // Relations
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("project_files")
+}
+
+// ApiUsage model - tracks token usage and costs
+model ApiUsage {
+  id            String    @id @default(cuid())
+  userId        String
+  tokensUsed    Int
+  cost          Float
+  createdAt     DateTime  @default(now())
+
+  // Relations
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+  @@map("api_usage")
+}
+
+// ApiKey model - stores user API keys (for future use)
+model ApiKey {
+  id        String    @id @default(cuid())
+  userId    String    @unique
+  key       String    @unique
+  createdAt DateTime  @default(now())
+
+  // Relations
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("api_keys")
+}
+
+// Subscription model - stores billing information (for Phase 11)
+model Subscription {
+  id        String    @id @default(cuid())
+  userId    String    @unique
+  plan      String    @default("free") // free, pro, enterprise
+  status    String    @default("active") // active, cancelled, suspended
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  // Relations
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}
+
+// Generation model - tracks code generation requests (optional for Phase 6)
+model Generation {
+  id          String    @id @default(cuid())
+  projectId   String
+  blueprintId String
+  status      String    @default("pending") // pending, success, error
+  errorMessage String?
+  createdAt   DateTime  @default(now())
+
+  // Relations
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  blueprint   Blueprint @relation(fields: [blueprintId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@index([blueprintId])
+  @@index([createdAt])
+  @@map("generations")
+}

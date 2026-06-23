@@ -16,37 +16,40 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
-    "validate-env": "ts-node scripts/validate-env.ts"
+    "validate-env": "ts-node scripts/validate-env.ts",
+    "validate:blueprint": "tsx scripts/validate-blueprint.ts",
+    "validate:components": "tsx scripts/validate-component-library.ts"
   },
   "dependencies": {
+    "@clerk/nextjs": "^4.0.0",
+    "@prisma/client": "^5.0.0",
+    "date-fns": "^2.30.0",
     "next": "^14.0.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "@clerk/nextjs": "^4.0.0",
-    "@prisma/client": "^5.0.0",
-    "zod": "^3.22.0",
     "react-hook-form": "^7.46.0",
     "tailwindcss": "^3.3.0",
-    "date-fns": "^2.30.0",
-    "uuid": "^9.0.0"
+    "uuid": "^9.0.0",
+    "zod": "^3.22.0"
   },
   "devDependencies": {
-    "typescript": "^5.2.0",
+    "@prisma/client": "^5.0.0",
+    "@testing-library/jest-dom": "^6.1.0",
+    "@testing-library/react": "^14.0.0",
+    "@types/jest": "^29.5.0",
     "@types/node": "^20.0.0",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
-    "prisma": "^5.0.0",
-    "@prisma/client": "^5.0.0",
-    "vitest": "^0.34.0",
-    "@testing-library/react": "^14.0.0",
-    "@testing-library/jest-dom": "^6.1.0",
+    "autoprefixer": "^10.4.16",
     "eslint": "^8.50.0",
     "eslint-config-next": "^14.0.0",
+    "postcss": "^8.4.31",
     "prettier": "^3.0.0",
-    "@types/jest": "^29.5.0",
+    "prisma": "^5.0.0",
     "ts-node": "^10.9.0",
-    "autoprefixer": "^10.4.16",
-    "postcss": "^8.4.31"
+    "tsx": "^4.22.4",
+    "typescript": "^5.2.0",
+    "vitest": "^0.34.0"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"

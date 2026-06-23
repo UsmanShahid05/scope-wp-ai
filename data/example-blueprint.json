@@ -1,0 +1,909 @@
+{
+  "project": {
+    "id": "proj_1718700000000_abc123def",
+    "metadata": {
+      "name": "Acme Corporation Website",
+      "description": "Professional B2B website with services and testimonials",
+      "createdAt": "2026-06-18T10:00:00Z",
+      "updatedAt": "2026-06-18T13:45:00Z",
+      "owner": {
+        "userId": "user_123",
+        "email": "client@acme.com",
+        "name": "John Smith"
+      },
+      "status": "in_progress",
+      "tags": ["business", "services", "b2b"]
+    },
+    "scope": {
+      "sourceType": "scope_text",
+      "sources": [
+        {
+          "id": "source_scope_001",
+          "type": "scope_text",
+          "content": "Professional business website showcasing three core services: consulting, development, and support. Needs hero banner, services grid, client testimonials, and contact form.",
+          "uploadedAt": "2026-06-18T10:00:00Z",
+          "fileName": "project-scope.txt",
+          "checksum": "sha256_abc123def456"
+        }
+      ]
+    },
+    "versionHistory": [
+      {
+        "version": 1,
+        "blueprintId": "bp_1718700000000_xyz789",
+        "createdAt": "2026-06-18T13:45:00Z",
+        "createdBy": "claude-sonnet-4.6",
+        "action": "initial_generation",
+        "changesSummary": "Generated from scope text"
+      }
+    ],
+    "currentBlueprintVersion": 1,
+    "aiMetadata": {
+      "primaryProvider": "claude",
+      "primaryModel": "claude-sonnet-4.6",
+      "totalTokensUsed": 2450,
+      "analysisNotes": "High confidence in component structure, good understanding of service-based business model"
+    }
+  },
+  "blueprint": {
+    "id": "bp_1718700000000_xyz789",
+    "projectId": "proj_1718700000000_abc123def",
+    "version": 1,
+    "metadata": {
+      "createdAt": "2026-06-18T13:45:00Z",
+      "updatedAt": "2026-06-18T13:45:00Z",
+      "createdBy": "claude-sonnet-4.6",
+      "editHistory": [
+        {
+          "timestamp": "2026-06-18T13:45:00Z",
+          "action": "created",
+          "source": "scope_text",
+          "editor": "claude-sonnet-4.6",
+          "description": "Initial blueprint from scope analysis"
+        }
+      ],
+      "schema_version": "1.0.0",
+      "frozen": false
+    },
+    "provenance": {
+      "reasoning": {
+        "siteStructure": {
+          "decision": "Single landing page with CTA focus",
+          "reasoning": "Scope emphasizes lead generation with strong call-to-action requirements. Concentrated design better for conversion.",
+          "confidence": 0.92,
+          "alternatives": [
+            "Multi-page with individual service pages",
+            "Blog-first content strategy"
+          ],
+          "selectedReason": "Client scope prioritizes conversion over content depth, landing page format optimal for lead capture"
+        },
+        "servicesCPT": {
+        "decision": "Services as Custom Post Type",
+        "reasoning": "Three services mentioned in scope, CPT allows admin management and reusability",
+        "confidence": 0.95,
+        "alternatives": [
+            "Services as ACF repeater field",
+            "Services as custom taxonomy"
+        ],
+        "selectedReason": "CPT provides better scalability for future service archives and individual service pages",
+        "ai_reasoning": "CPT separates service data from page content, enables future service archives and individual service pages"
+        },
+        "testimonialsCPT": {
+        "decision": "Testimonials as Custom Post Type",
+        "reasoning": "Future-proofs for testimonial management and updates",
+        "confidence": 0.90,
+        "alternatives": [
+            "Testimonials as repeater field",
+            "Testimonials in separate plugin"
+        ],
+        "selectedReason": "CPT provides flexibility and separates testimonial data from page structure",
+        "ai_reasoning": "CPT provides flexibility for adding/removing testimonials without page edits"
+        }
+      },
+      "sources": [
+        {
+          "id": "source_scope_001",
+          "type": "scope_text",
+          "timestamp": "2026-06-18T10:00:00Z",
+          "influence": [
+            "siteStructure",
+            "contentModel.customPostTypes.service",
+            "pages.page_home.sections"
+          ],
+          "quotedContent": "Professional business website showcasing three core services: consulting, development, and support"
+        }
+      ]
+    },
+    "site": {
+      "name": "Acme Corporation",
+      "domain": "acme.com",
+      "tagline": "Professional Business Solutions",
+      "description": "A professional business website showcasing services and expertise",
+      "branding": {
+        "logoUrl": "assets/logo.png",
+        "logoAlt": "Acme Corporation Logo",
+        "faviconUrl": "assets/favicon.ico",
+        "appleTouchIcon": "assets/apple-touch-icon.png"
+      },
+      "contact": {
+        "email": "contact@acme.com",
+        "phone": "+1 (555) 000-0000",
+        "address": "123 Business St, Tech City, TC 12345"
+      },
+      "socialMedia": {
+        "facebook": "https://facebook.com/acmecorp",
+        "twitter": "https://twitter.com/acmecorp",
+        "linkedin": "https://linkedin.com/company/acmecorp"
+      },
+      "seo": {
+        "defaultMetaDescription": "Professional business solutions from Acme Corporation - Consulting, Development, Support",
+        "defaultOGImage": "assets/og-image.png",
+        "focusKeywords": ["business solutions", "consulting", "development", "support services"]
+      },
+      "dataSourceMetadata": {
+        "name": {
+          "source": "scope_text",
+          "sourcePath": "source_scope_001",
+          "extractedAt": "2026-06-18T13:45:00Z",
+          "editable": true,
+          "editableReason": "Core branding information",
+          "confidence": 0.98
+        },
+        "tagline": {
+          "source": "ai_synthesis",
+          "editable": true,
+          "confidence": 0.92
+        },
+        "contact.email": {
+          "source": "manual",
+          "editable": true,
+          "confidence": 1.0
+        }
+      },
+      "editability": {
+        "editable": true,
+        "editableFields": ["name", "tagline", "description", "contact", "socialMedia"],
+        "notes": "Core branding - handle with care"
+      }
+    },
+    "wordpress": {
+      "theme": {
+        "name": "scope-wp-theme",
+        "version": "1.0.0",
+        "namespace": "ScopeWP\\Theme",
+        "textdomain": "scope-wp-theme",
+        "requiredWpVersion": "6.0",
+        "requiredPhpVersion": "8.1",
+        "supports": [
+          "custom-logo",
+          "custom-header",
+          "post-thumbnails",
+          "menus",
+          "widgets",
+          "editor-styles"
+        ]
+      },
+      "plugin": {
+        "name": "scope-wp-plugin",
+        "version": "1.0.0",
+        "namespace": "ScopeWP\\Plugin",
+        "textdomain": "scope-wp-plugin",
+        "requiredWpVersion": "6.0",
+        "requiredPhpVersion": "8.1",
+        "dependencies": ["acf-pro"]
+      },
+      "acf": {
+        "version": "6.2.0+",
+        "format": "json",
+        "location": "acf-json",
+        "fieldGroupAutoLoad": true
+      },
+      "permalinkStructure": "/%postname%/",
+      "readingSettings": {
+        "postsPerPage": 10,
+        "postsPerRss": 10,
+        "rssFullText": true
+      },
+      "otherSettings": {
+        "commentingEnabled": true,
+        "trackbacksEnabled": false,
+        "requireApproval": true,
+        "requireNameEmail": true
+      }
+    },
+    "contentModel": {
+      "customPostTypes": {
+        "service": {
+          "slug": "service",
+          "singular": "Service",
+          "plural": "Services",
+          "description": "Service offered by the company",
+          "config": {
+            "public": true,
+            "publicly_queryable": true,
+            "show_ui": true,
+            "show_in_menu": true,
+            "show_in_rest": true,
+            "has_archive": true,
+            "rewrite": {
+              "slug": "services",
+              "with_front": false
+            }
+          },
+          "supports": ["title", "editor", "thumbnail", "excerpt"],
+          "taxonomies": ["service-category"],
+          "acfFieldGroup": "fg_service_details",
+          "confidence": 0.95,
+          "editability": {
+            "editable": false,
+            "notes": "Core CPT architecture"
+          }
+        },
+        "testimonial": {
+        "slug": "testimonial",
+        "singular": "Testimonial",
+        "plural": "Testimonials",
+        "description": "Client testimonial",
+        "config": {
+            "public": false,
+            "publicly_queryable": false,
+            "show_ui": true,
+            "show_in_menu": true,
+            "show_in_rest": true,
+            "has_archive": false,
+            "rewrite": {
+            "slug": "testimonial",
+            "with_front": false
+            }
+        },
+          "supports": ["title", "editor", "thumbnail"],
+          "taxonomies": [],
+          "acfFieldGroup": "fg_testimonial_details",
+          "confidence": 0.95,
+          "editability": {
+            "editable": false,
+            "notes": "Admin-only CPT"
+          }
+        }
+      },
+      "taxonomies": {
+        "service-category": {
+          "name": "service-category",
+          "singular": "Service Category",
+          "plural": "Service Categories",
+          "description": "Categories for organizing services",
+          "objectType": ["service"],
+          "config": {
+            "public": true,
+            "publicly_queryable": true,
+            "show_ui": true,
+            "show_in_menu": true,
+            "show_in_rest": true,
+            "rewrite": {
+              "slug": "service-category",
+              "hierarchical": true
+            }
+          },
+          "confidence": 0.90,
+          "editability": {
+            "editable": true,
+            "editableFields": ["name", "description"],
+            "notes": "Manage service categories in WordPress admin"
+          }
+        }
+      },
+      "acfFieldGroups": {
+        "fg_service_details": {
+          "id": "fg_service_details",
+          "title": "Service Details",
+          "location": "post_type == service",
+          "position": "normal",
+          "style": "default",
+          "labelPlacement": "top",
+          "instructionPlacement": "label",
+          "fields": [
+            {
+              "id": "f_service_icon",
+              "name": "icon",
+              "type": "text",
+              "label": "Icon Class",
+              "instructions": "FontAwesome icon class (e.g., fas fa-briefcase)",
+              "required": false,
+              "generationHint": "icon_field",
+              "example": "fas fa-briefcase"
+            },
+            {
+              "id": "f_service_description",
+              "name": "description_long",
+              "type": "textarea",
+              "label": "Full Description",
+              "instructions": "Detailed description of the service",
+              "required": true,
+              "generationHint": "content_field"
+            }
+          ],
+          "confidence": 0.95,
+          "editability": {
+            "editable": true,
+            "editableFields": ["icon", "description_long"]
+          }
+        },
+        "fg_testimonial_details": {
+          "id": "fg_testimonial_details",
+          "title": "Testimonial Details",
+          "location": "post_type == testimonial",
+          "position": "normal",
+          "style": "default",
+          "labelPlacement": "top",
+          "instructionPlacement": "label",
+          "fields": [
+            {
+              "id": "f_testimonial_author",
+              "name": "author_name",
+              "type": "text",
+              "label": "Author Name",
+              "required": true,
+              "generationHint": "text_field"
+            },
+            {
+              "id": "f_testimonial_role",
+              "name": "author_role",
+              "type": "text",
+              "label": "Author Role",
+              "required": true,
+              "generationHint": "text_field"
+            },
+            {
+              "id": "f_testimonial_content",
+              "name": "testimonial_text",
+              "type": "textarea",
+              "label": "Testimonial Text",
+              "required": true,
+              "generationHint": "content_field"
+            },
+            {
+              "id": "f_testimonial_rating",
+              "name": "rating",
+              "type": "number",
+              "label": "Rating (1-5)",
+              "required": true,
+              "generationHint": "number_field"
+            }
+          ],
+          "confidence": 0.95,
+          "editability": {
+            "editable": true,
+            "editableFields": ["author_name", "author_role", "testimonial_text", "rating"]
+          }
+        }
+      },
+      "relationships": [
+        {
+          "id": "rel_services_homepage",
+          "fromPage": "page_home",
+          "toContent": "service",
+          "type": "queried_posts",
+          "description": "Home page queries latest 3 services",
+          "config": {
+            "postType": "service",
+            "postsPerPage": 3,
+            "orderBy": "date",
+            "order": "DESC"
+          }
+        },
+        {
+          "id": "rel_testimonials_homepage",
+          "fromPage": "page_home",
+          "toContent": "testimonial",
+          "type": "queried_posts",
+          "description": "Home page queries random testimonials",
+          "config": {
+            "postType": "testimonial",
+            "postsPerPage": 2,
+            "orderBy": "rand",
+            "order": "DESC"
+          }
+        }
+      ]
+    },
+    "navigation": {
+      "menus": {
+        "primary": {
+          "location": "primary_menu",
+          "label": "Primary Menu",
+          "description": "Main navigation menu",
+          "items": [
+            {
+              "id": "menu_home",
+              "title": "Home",
+              "type": "home",
+              "url": "/",
+              "order": 1,
+              "target": "_self"
+            },
+            {
+              "id": "menu_services",
+              "title": "Services",
+              "type": "post_type_archive",
+              "postType": "service",
+              "url": "/services",
+              "order": 2,
+              "target": "_self"
+            },
+            {
+              "id": "menu_contact",
+              "title": "Contact",
+              "type": "custom",
+              "url": "/contact",
+              "order": 3,
+              "target": "_self"
+            }
+          ],
+          "confidence": 0.90,
+          "editability": {
+            "editable": true,
+            "editableFields": ["items"],
+            "notes": "Menu structure editable in WordPress admin"
+          }
+        }
+      }
+    },
+    "pages": {
+      "page_home": {
+        "id": "page_home",
+        "name": "Home",
+        "type": "front_page",
+        "postType": "page",
+        "slug": "home",
+        "status": "publish",
+        "title": "Welcome to Acme Corporation",
+        "description": "Professional business solutions",
+        "template": "template_home",
+        "seo": {
+          "metaDescription": "Professional business solutions from Acme Corporation",
+          "focusKeyword": "business solutions",
+          "ogImage": "assets/og-home.png"
+        },
+        "sections": [
+        {
+            "id": "section_hero_001",
+            "type": "hero",
+            "componentId": "comp_hero_landing",
+            "order": 1,
+            "visibility": "public",
+            "confidence": 0.95,
+            "editability": {
+            "editable": true,
+            "editableFields": ["title", "subtitle"]
+            }
+        },
+        {
+            "id": "section_services_001",
+            "type": "services",
+            "componentId": "comp_services_grid",
+            "order": 2,
+            "visibility": "public",
+            "confidence": 0.92,
+            "queryConfig": {
+            "source": "service",
+            "limit": 3,
+            "orderBy": "date"
+            }
+        },
+        {
+            "id": "section_testimonials_001",
+            "type": "testimonials",
+            "componentId": "comp_testimonials_carousel",
+            "order": 3,
+            "visibility": "public",
+            "confidence": 0.88,
+            "queryConfig": {
+            "source": "testimonial",
+            "limit": 2,
+            "orderBy": "rand"
+            }
+        },
+        {
+            "id": "section_cta_001",
+            "type": "cta",
+            "componentId": "comp_cta_primary",
+            "order": 4,
+            "visibility": "public",
+            "confidence": 0.95
+        },
+        {
+            "id": "section_contact_001",
+            "type": "contact_form",
+            "componentId": "comp_contact_form",
+            "order": 5,
+            "visibility": "public",
+            "confidence": 0.93
+        }
+        ],
+        "confidence": 0.92,
+        "editability": {
+          "editable": true,
+          "notes": "Landing page - can edit section content"
+        }
+      }
+    },
+    "templates": {
+      "template_home": {
+        "id": "template_home",
+        "name": "Home",
+        "type": "front_page",
+        "templateFile": "front-page.php",
+        "description": "Landing page template",
+        "sections": [
+          {
+            "id": "tpl_header",
+            "type": "header",
+            "componentId": "comp_header"
+          },
+          {
+            "id": "tpl_main",
+            "type": "main",
+            "dynamic": true
+          },
+          {
+            "id": "tpl_footer",
+            "type": "footer",
+            "componentId": "comp_footer"
+          }
+        ]
+      }
+    },
+    "components": {
+      "comp_hero_landing": {
+        "id": "comp_hero_landing",
+        "libraryVersion": "1.0.0",
+        "componentId": "comp_hero_landing",
+        "name": "Hero - Landing",
+        "type": "hero",
+        "acfFieldGroupId": "fg_hero_landing",
+        "templatePath": "template-parts/hero-landing.php"
+      },
+      "comp_services_grid": {
+        "id": "comp_services_grid",
+        "libraryVersion": "1.0.0",
+        "componentId": "comp_services_grid",
+        "name": "Services - Grid",
+        "type": "services",
+        "acfFieldGroupId": "fg_services_section",
+        "cptName": "service",
+        "templatePath": "template-parts/services-grid.php"
+      },
+      "comp_testimonials_carousel": {
+        "id": "comp_testimonials_carousel",
+        "libraryVersion": "1.0.0",
+        "componentId": "comp_testimonials_carousel",
+        "name": "Testimonials - Carousel",
+        "type": "testimonials",
+        "acfFieldGroupId": "fg_testimonials_section",
+        "cptName": "testimonial",
+        "templatePath": "template-parts/testimonials-carousel.php"
+      },
+      "comp_cta_primary": {
+        "id": "comp_cta_primary",
+        "libraryVersion": "1.0.0",
+        "componentId": "comp_cta_primary",
+        "name": "CTA - Primary",
+        "type": "cta",
+        "acfFieldGroupId": "fg_cta_primary",
+        "templatePath": "template-parts/cta-primary.php"
+      },
+      "comp_contact_form": {
+        "id": "comp_contact_form",
+        "libraryVersion": "1.0.0",
+        "componentId": "comp_contact_form",
+        "name": "Contact Form",
+        "type": "contact_form",
+        "acfFieldGroupId": "fg_contact_form",
+        "templatePath": "template-parts/contact-form.php"
+      }
+    },
+    "designSystem": {
+      "colors": {
+        "primary": {
+          "name": "Primary",
+          "hex": "#2563eb",
+          "rgb": "rgb(37, 99, 235)",
+          "usage": "CTAs, headlines, primary elements",
+          "variants": {
+            "50": "#eff6ff",
+            "100": "#dbeafe",
+            "200": "#bfdbfe",
+            "300": "#93c5fd",
+            "400": "#60a5fa",
+            "500": "#3b82f6",
+            "600": "#2563eb",
+            "700": "#1d4ed8",
+            "800": "#1e40af",
+            "900": "#1e3a8a"
+          }
+        },
+        "secondary": {
+          "name": "Secondary",
+          "hex": "#f3f4f6",
+          "rgb": "rgb(243, 244, 246)",
+          "usage": "Backgrounds, dividers"
+        },
+        "accent": {
+          "name": "Accent",
+          "hex": "#dc2626",
+          "rgb": "rgb(220, 38, 38)",
+          "usage": "Alerts, highlights, important items"
+        },
+        "neutral": {
+          "name": "Neutral",
+          "hex": "#6b7280",
+          "rgb": "rgb(107, 114, 128)",
+          "usage": "Text, borders",
+          "variants": {
+            "50": "#f9fafb",
+            "100": "#f3f4f6",
+            "200": "#e5e7eb",
+            "300": "#d1d5db",
+            "400": "#9ca3af",
+            "500": "#6b7280",
+            "600": "#4b5563",
+            "700": "#374151",
+            "800": "#1f2937",
+            "900": "#111827"
+          }
+        }
+      },
+      "typography": {
+        "fontFamilies": {
+          "headings": {
+            "name": "Headings",
+            "fontFamily": "\"Segoe UI\", Tahoma, Geneva, Verdana, sans-serif",
+            "fontWeight": 600,
+            "letterSpacing": "-0.5px"
+          },
+          "body": {
+            "name": "Body",
+            "fontFamily": "system-ui, -apple-system, sans-serif",
+            "fontWeight": 400,
+            "lineHeight": 1.6
+          },
+          "mono": {
+            "name": "Monospace",
+            "fontFamily": "\"Courier New\", Courier, monospace",
+            "fontWeight": 400
+          }
+        },
+        "scales": {
+        "h1": { "fontSize": "48px", "lineHeight": 1.2, "letterSpacing": "-1px" },
+        "h2": { "fontSize": "36px", "lineHeight": 1.3 },
+        "h3": { "fontSize": "28px", "lineHeight": 1.4 },
+        "body": { "fontSize": "16px", "lineHeight": 1.6 },
+        "small": { "fontSize": "14px", "lineHeight": 1.5 }
+        }
+      },
+      "spacing": {
+        "scale": [0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96],
+        "commonPatterns": {
+          "sectionPadding": "80px 40px",
+          "componentGap": "24px",
+          "elementMargin": "16px"
+        }
+      },
+      "shadows": {
+        "sm": "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+        "md": "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+        "lg": "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+        "xl": "0 20px 25px -5px rgba(0, 0, 0, 0.1)"
+      },
+      "borderRadius": {
+        "sm": "4px",
+        "md": "8px",
+        "lg": "12px",
+        "xl": "16px"
+      },
+      "breakpoints": {
+        "mobile": "0px",
+        "tablet": "768px",
+        "desktop": "1024px",
+        "wide": "1280px"
+      }
+    },
+    "assets": {
+      "logo": {
+        "type": "image",
+        "url": "assets/logo.png",
+        "dimensions": "400x100",
+        "altText": "Acme Corporation Logo"
+      },
+      "favicon": {
+        "type": "image",
+        "url": "assets/favicon.ico",
+        "altText": "Acme Corporation Favicon"
+      },
+      "ogImage": {
+        "type": "image",
+        "url": "assets/og-image.png",
+        "dimensions": "1200x630",
+        "altText": "Acme Corporation"
+      }
+    },
+    "generation": {
+      "config": {
+        "theme": {
+          "name": "scope-wp-theme",
+          "version": "1.0.0",
+          "namespace": "ScopeWP\\Theme",
+          "generateFunctions": true,
+          "generateTemplates": true,
+          "generateCSS": true,
+          "generateJS": true,
+          "cssPreprocessor": "none",
+          "jsMinify": true
+        },
+        "plugin": {
+          "name": "scope-wp-plugin",
+          "version": "1.0.0",
+          "namespace": "ScopeWP\\Plugin",
+          "generateCPTs": true,
+          "generateACF": true,
+          "generateTaxonomies": true,
+          "generateMenus": true,
+          "generateHooks": true
+        },
+        "acf": {
+          "format": "json",
+          "location": "acf-json",
+          "autoLoad": true,
+          "generateFieldGroups": true
+        }
+      },
+      "features": {
+        "responsive": true,
+        "accessibility": true,
+        "seo": true,
+        "performance": {
+          "minifyCss": true,
+          "minifyJs": true,
+          "lazyLoadImages": true,
+          "optimizeImages": true
+        }
+      },
+      "strategies": {
+        "acfGeneration": "Create JSON field groups with conditional logic",
+        "cptGeneration": "Use register_post_type with full configuration",
+        "templateGeneration": "Use ACF get_field() with safe fallbacks",
+        "cssGeneration": "Mobile-first responsive design with CSS Grid",
+        "jsGeneration": "Vanilla JavaScript with data attributes"
+      },
+      "postGeneration": {
+        "createSymbolicLinks": false,
+        "minifyOutput": true,
+        "createZip": true,
+        "includeReadme": true,
+        "includeInstallationGuide": true
+      }
+    },
+    "validation": {
+      "isValid": true,
+      "errors": [],
+      "warnings": [],
+      "validationRules": [
+        {
+          "rule": "all_pages_have_templates",
+          "status": "pass"
+        },
+        {
+          "rule": "all_components_have_acf_config",
+          "status": "pass"
+        },
+        {
+          "rule": "no_circular_dependencies",
+          "status": "pass"
+        },
+        {
+          "rule": "all_colors_have_variants",
+          "status": "pass"
+        }
+      ],
+      "completeness": {
+        "content": 0.95,
+        "structure": 0.98,
+        "styling": 0.90,
+        "generation": 0.92,
+        "overall": 0.94
+      },
+      "lastValidated": "2026-06-18T13:45:00Z"
+    }
+  },
+  "componentLibrary": {
+    "version": "1.0.0",
+    "stable": true,
+    "components": {}
+  },
+  "dependencyGraph": {
+    "version": "1.0.0",
+    "generatedAt": "2026-06-18T13:45:00Z",
+    "nodes": [
+      {
+        "id": "page_home",
+        "type": "page",
+        "label": "Home Page",
+        "version": "1.0.0"
+      },
+      {
+        "id": "comp_hero_landing",
+        "type": "component",
+        "label": "Hero - Landing",
+        "version": "1.0.0"
+      },
+      {
+        "id": "comp_services_grid",
+        "type": "component",
+        "label": "Services - Grid",
+        "version": "1.0.0"
+      },
+      {
+        "id": "cpt_service",
+        "type": "post_type",
+        "label": "Service",
+        "version": "1.0.0"
+      }
+    ],
+    "edges": [
+      {
+        "from": "page_home",
+        "to": "comp_hero_landing",
+        "type": "contains",
+        "label": "Home contains Hero"
+      },
+      {
+        "from": "page_home",
+        "to": "comp_services_grid",
+        "type": "contains",
+        "label": "Home contains Services"
+      },
+      {
+        "from": "comp_services_grid",
+        "to": "cpt_service",
+        "type": "queries",
+        "label": "Services queries Service CPT"
+      }
+    ],
+    "circularDependencies": [],
+    "orphanedComponents": [],
+    "unreachedComponents": []
+  },
+  "fileManifest": {
+    "version": "1.0.0",
+    "generatedAt": "2026-06-18T13:45:00Z",
+    "generationJobId": "gen_job_001",
+    "files": [
+      {
+        "id": "file_theme_functions",
+        "path": "scope-wp-theme/functions.php",
+        "type": "php",
+        "description": "Theme setup and hooks",
+        "size": 2048,
+        "checksum": "sha256_abc123",
+        "generatedFrom": {
+          "source": "generation.config.theme",
+          "strategy": "theme_bootstrap"
+        },
+        "generated": true,
+        "editable": true,
+        "editableReason": "May add custom hooks"
+      }
+    ],
+    "statistics": {
+      "totalFiles": 47,
+      "phpFiles": 12,
+      "jsonFiles": 8,
+      "cssFiles": 15,
+      "jsFiles": 10,
+      "totalSize": 245680,
+      "generatedFiles": 45,
+      "editableFiles": 28,
+      "autoGeneratedFiles": 17
+    }
+  }
+}

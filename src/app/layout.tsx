@@ -55,7 +55,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
 
           {/* Footer */}
           <footer className="border-t border-neutral-200 bg-neutral-50 py-8 text-center text-sm text-neutral-600">
-            <p>&copy; 2024 ScopeWP AI. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} ScopeWP AI. All rights reserved.</p>
           </footer>
         </body>
       </html>

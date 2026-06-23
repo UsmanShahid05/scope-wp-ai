@@ -1,0 +1,1324 @@
+{
+  "version": "1.0.0",
+  "stable": true,
+  "components": {
+    "comp_hero_landing": {
+      "id": "comp_hero_landing",
+      "libraryVersion": "1.0.0",
+      "name": "Hero - Landing",
+      "type": "hero",
+      "category": "section",
+      "description": "Full-width hero section with background image, headline, subheading, and CTA button. Ideal for landing pages and homepage heroes.",
+      "stability": "stable",
+      "released": "2026-06-18T00:00:00Z",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-06-18",
+          "changes": "Initial MVP release with hero landing component",
+          "breaking": false
+        }
+      ],
+      "variants": [
+        {
+          "id": "variant_hero_standard",
+          "name": "Standard Hero",
+          "description": "Standard hero with background image and text overlay",
+          "layout": "flex-column-center"
+        },
+        {
+          "id": "variant_hero_fullheight",
+          "name": "Full Height Hero",
+          "description": "Hero that spans full viewport height",
+          "layout": "flex-column-center-fullheight"
+        }
+      ],
+      "dependencies": {
+        "componentDependencies": [],
+        "pluginDependencies": ["acf"],
+        "themeDependencies": ["scope-wp-theme"],
+        "cptDependencies": [],
+        "taxonomyDependencies": []
+      },
+      "wordpress": {
+        "acfFieldGroup": {
+          "id": "fg_hero_landing",
+          "title": "Hero - Landing",
+          "location": "page == home",
+          "position": "normal",
+          "style": "default",
+          "labelPlacement": "top",
+          "instructionPlacement": "label",
+          "fields": [
+            {
+              "id": "f_hero_headline",
+              "name": "headline",
+              "type": "text",
+              "label": "Headline",
+              "instructions": "Main headline text (H1)",
+              "required": true,
+              "generationHint": "headline_field",
+              "example": "Welcome to Our Business",
+              "maxLength": 100,
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Core messaging",
+                "confidence": 0.95
+              }
+            },
+            {
+              "id": "f_hero_subheading",
+              "name": "subheading",
+              "type": "textarea",
+              "label": "Subheading",
+              "instructions": "Secondary text below headline",
+              "required": false,
+              "generationHint": "subheading_field",
+              "example": "Professional solutions for your business needs",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Supporting message",
+                "confidence": 0.90
+              }
+            },
+            {
+              "id": "f_hero_background_image",
+              "name": "background_image",
+              "type": "image",
+              "label": "Background Image",
+              "instructions": "Hero section background image (1920x1080 recommended)",
+              "required": false,
+              "generationHint": "image_field",
+              "dataSourceMetadata": {
+                "source": "mockup",
+                "editable": true,
+                "editableReason": "Visual asset",
+                "confidence": 0.85
+              }
+            },
+            {
+              "id": "f_hero_cta_text",
+              "name": "cta_text",
+              "type": "text",
+              "label": "CTA Button Text",
+              "instructions": "Call-to-action button label",
+              "required": false,
+              "generationHint": "text_field",
+              "example": "Get Started",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Button label",
+                "confidence": 0.92
+              }
+            },
+            {
+              "id": "f_hero_cta_url",
+              "name": "cta_url",
+              "type": "text",
+              "label": "CTA Button URL",
+              "instructions": "URL for CTA button",
+              "required": false,
+              "generationHint": "url_field",
+              "example": "/contact",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Button target",
+                "confidence": 0.92
+              }
+            },
+            {
+              "id": "f_hero_text_color",
+              "name": "text_color",
+              "type": "color_picker",
+              "label": "Text Color",
+              "instructions": "Text color overlay",
+              "required": false,
+              "default": "#ffffff",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Design token",
+                "designTokenRef": "colors.neutral.50",
+                "confidence": 0.98
+              }
+            }
+          ],
+          "confidence": 0.95,
+          "editability": {
+            "editable": true,
+            "editableFields": [
+              "headline",
+              "subheading",
+              "background_image",
+              "cta_text",
+              "cta_url",
+              "text_color"
+            ]
+          }
+        },
+        "templateFile": "template-parts/hero-landing.php",
+        "cptName": "",
+        "cptQuery": {
+              "postsPerPage": 0,
+              "orderBy": "none",
+              "order": "DESC"
+
+        }
+      },
+      "generation": {
+        "cssFile": "assets/css/components/hero-landing.css",
+        "jsFile": "assets/js/components/hero-landing.js",
+        "generateACF": true,
+        "generateTemplate": true,
+        "generateCSS": true,
+        "generateJS": true,
+        "generateValidation": true,
+        "strategies": {
+          "acfGeneration": "Create JSON field group with conditional display logic",
+          "templateGeneration": "Use get_field() with ACF functions for safe retrieval",
+          "cssGeneration": "Mobile-first responsive design with CSS Grid, background image optimization",
+          "jsGeneration": "Vanilla JS for smooth scrolling and CTA interactions"
+        }
+      },
+      "styles": {
+        "baseClass": "hero-landing",
+        "layout": "flex-column-center",
+        "responsive": {
+          "mobile": { "padding": "40px 20px", "fontSize": "24px" },
+          "tablet": { "padding": "60px 30px", "fontSize": "32px" },
+          "desktop": { "padding": "80px 40px", "fontSize": "48px" }
+        },
+        "spacing": {
+          "marginBottom": "0",
+          "marginTop": "0"
+        }
+      },
+      "mockupMapping": {
+        "elementName": "Hero Section",
+        "figmaComponentId": "hero_landing_001",
+        "layers": [
+          {
+            "layerName": "Background Image",
+            "acfField": "background_image",
+            "cssProperty": "background-image"
+          },
+          {
+            "layerName": "Headline",
+            "acfField": "headline",
+            "cssSelector": ".hero-headline",
+            "cssProperty": "content"
+          },
+          {
+            "layerName": "Subheading",
+            "acfField": "subheading",
+            "cssSelector": ".hero-subheading",
+            "cssProperty": "content"
+          },
+          {
+            "layerName": "CTA Button",
+            "acfField": "cta_text",
+            "cssSelector": ".hero-cta",
+            "cssProperty": "content"
+          }
+        ],
+        "layout": {
+          "type": "flex-column",
+          "columns": 1,
+          "gap": "24px"
+        }
+      },
+      "adr": {
+        "adr_001_hero_as_section": {
+          "title": "Hero as Page Section Component",
+          "status": "approved",
+          "context": "Need flexible, reusable hero that works on any page, not just homepage",
+          "decision": "Implement Hero as editable page section with ACF fields for headline, image, and CTA",
+          "consequences": [
+            "Editors can update hero content in WordPress without code",
+            "Multiple hero sections possible on same site",
+            "Requires ACF Pro for full functionality"
+          ],
+          "alternatives": [
+            "Hardcode hero in theme",
+            "Use WordPress customizer",
+            "Custom post type for each hero"
+          ],
+          "decisionDate": "2026-06-18",
+          "decisionMaker": "claude-sonnet-4.6"
+        },
+        "adr_002_hero_variants": {
+          "title": "Hero Variants for Different Layouts",
+          "status": "approved",
+          "context": "Different pages need different hero heights and layouts",
+          "decision": "Support standard and full-height variants via CSS classes",
+          "consequences": [
+            "One ACF group supports multiple layout variants",
+            "CSS handles layout switching",
+            "Easy to add new variants"
+          ],
+          "alternatives": [
+            "Separate component for each variant",
+            "JavaScript-based layout switching"
+          ],
+          "decisionDate": "2026-06-18",
+          "decisionMaker": "claude-sonnet-4.6"
+        }
+      }
+    },
+    "comp_services_grid": {
+      "id": "comp_services_grid",
+      "libraryVersion": "1.0.0",
+      "name": "Services - Grid",
+      "type": "services",
+      "category": "section",
+      "description": "Grid display of services queried from Service CPT. Shows title, description, and icon for each service. Responsive 1-3 column layout.",
+      "stability": "stable",
+      "released": "2026-06-18T00:00:00Z",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-06-18",
+          "changes": "Initial MVP release with services grid component",
+          "breaking": false
+        }
+      ],
+      "variants": [
+        {
+          "id": "variant_services_grid_3col",
+          "name": "3-Column Grid",
+          "description": "Three column service grid on desktop",
+          "layout": "grid-3-col"
+        },
+        {
+          "id": "variant_services_grid_2col",
+          "name": "2-Column Grid",
+          "description": "Two column service grid on desktop",
+          "layout": "grid-2-col"
+        }
+      ],
+      "dependencies": {
+        "componentDependencies": [],
+        "pluginDependencies": ["acf"],
+        "themeDependencies": ["scope-wp-theme"],
+        "cptDependencies": ["service"],
+        "taxonomyDependencies": ["service-category"]
+      },
+      "wordpress": {
+        "acfFieldGroup": {
+          "id": "fg_services_section",
+          "title": "Services Section",
+          "location": "page == any",
+          "position": "normal",
+          "style": "default",
+          "labelPlacement": "top",
+          "instructionPlacement": "label",
+          "fields": [
+            {
+              "id": "f_services_section_title",
+              "name": "section_title",
+              "type": "text",
+              "label": "Section Title",
+              "instructions": "Heading for services section",
+              "required": false,
+              "generationHint": "headline_field",
+              "example": "Our Services",
+              "maxLength": 100,
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Section heading",
+                "confidence": 0.95
+              }
+            },
+            {
+              "id": "f_services_posts_per_page",
+              "name": "posts_per_page",
+              "type": "number",
+              "label": "Services to Display",
+              "instructions": "Number of services to show (1-12)",
+              "required": false,
+              "default": 3,
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Display count",
+                "confidence": 0.90
+              }
+            },
+            {
+              "id": "f_services_columns",
+              "name": "columns",
+              "type": "select",
+              "label": "Grid Columns",
+              "instructions": "Number of columns on desktop",
+              "required": false,
+              "choices": {
+                "2": "2 Columns",
+                "3": "3 Columns",
+                "4": "4 Columns"
+              },
+              "default": "3",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Layout configuration",
+                "confidence": 0.95
+              }
+            },
+            {
+              "id": "f_services_order_by",
+              "name": "order_by",
+              "type": "select",
+              "label": "Order By",
+              "instructions": "How to sort services",
+              "required": false,
+              "choices": {
+                "date": "Publication Date",
+                "title": "Title A-Z",
+                "menu_order": "Custom Order"
+              },
+              "default": "date",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Sorting preference",
+                "confidence": 0.90
+              }
+            }
+          ],
+          "confidence": 0.95,
+          "editability": {
+            "editable": true,
+            "editableFields": [
+              "section_title",
+              "posts_per_page",
+              "columns",
+              "order_by"
+            ]
+          }
+        },
+        "templateFile": "template-parts/services-grid.php",
+        "cptName": "service",
+        "cptQuery": {
+          "postsPerPage": 3,
+          "orderBy": "date",
+          "order": "DESC"
+        }
+      },
+      "generation": {
+        "cssFile": "assets/css/components/services-grid.css",
+        "jsFile": "assets/js/components/services-grid.js",
+        "generateACF": true,
+        "generateTemplate": true,
+        "generateCSS": true,
+        "generateJS": true,
+        "generateValidation": true,
+        "strategies": {
+          "acfGeneration": "Create field group for section configuration (title, columns, sorting)",
+          "templateGeneration": "Use WP_Query with ACF settings to fetch Service CPT",
+          "cssGeneration": "CSS Grid with responsive breakpoints, card layout styling",
+          "jsGeneration": "Optional hover effects and animations for service cards"
+        }
+      },
+      "styles": {
+        "baseClass": "services-grid",
+        "layout": "grid",
+        "responsive": {
+          "mobile": { "columns": "1", "gap": "20px", "padding": "20px" },
+          "tablet": { "columns": "2", "gap": "24px", "padding": "30px" },
+          "desktop": { "columns": "3", "gap": "30px", "padding": "40px" }
+        },
+        "spacing": {
+          "marginBottom": "60px",
+          "marginTop": "20px"
+        }
+      },
+      "mockupMapping": {
+        "elementName": "Services Grid",
+        "figmaComponentId": "services_grid_001",
+        "layers": [
+          {
+            "layerName": "Section Title",
+            "acfField": "section_title",
+            "cssSelector": ".services-title",
+            "cssProperty": "content"
+          },
+          {
+            "layerName": "Service Cards Container",
+            "cssSelector": ".services-grid-container",
+            "cssProperty": "grid-template-columns"
+          }
+        ],
+        "layout": {
+          "type": "grid",
+          "columns": 3,
+          "gap": "24px"
+        },
+        "cardMapping": {
+          "figmaComponentId": "service_card_001",
+          "layers": [
+            {
+              "layerName": "Service Icon",
+              "acfField": "icon",
+              "cssProperty": "content"
+            },
+            {
+              "layerName": "Service Title",
+              "acfField": "post_title",
+              "cssProperty": "content"
+            },
+            {
+              "layerName": "Service Description",
+              "acfField": "post_excerpt",
+              "cssProperty": "content"
+            }
+          ]
+        }
+      },
+      "adr": {
+        "adr_001_services_cpt": {
+          "title": "Services as Custom Post Type",
+          "status": "approved",
+          "context": "Need to display multiple services with ability to manage them independently",
+          "decision": "Create Service CPT that can be queried and displayed on multiple pages",
+          "consequences": [
+            "Services managed in WordPress admin",
+            "Reusable across multiple page sections",
+            "Service archive page possible",
+            "Future service single pages possible"
+          ],
+          "alternatives": [
+            "Services as ACF repeater field",
+            "Static hardcoded list"
+          ],
+          "decisionDate": "2026-06-18",
+          "decisionMaker": "claude-sonnet-4.6"
+        },
+        "adr_002_services_taxonomy": {
+          "title": "Service Categories via Taxonomy",
+          "status": "approved",
+          "context": "Need to organize services by category",
+          "decision": "Create service-category taxonomy for flexible service organization",
+          "consequences": [
+            "Services can be categorized",
+            "Future filtering by category possible",
+            "Category pages possible"
+          ],
+          "alternatives": [
+            "Category as ACF field",
+            "No categories"
+          ],
+          "decisionDate": "2026-06-18",
+          "decisionMaker": "claude-sonnet-4.6"
+        }
+      }
+    },
+    "comp_testimonials_carousel": {
+      "id": "comp_testimonials_carousel",
+      "libraryVersion": "1.0.0",
+      "name": "Testimonials - Carousel",
+      "type": "testimonials",
+      "category": "section",
+      "description": "Carousel/slider display of client testimonials from Testimonial CPT. Shows author name, role, quote, and optional rating. Supports autoplay and manual navigation.",
+      "stability": "stable",
+      "released": "2026-06-18T00:00:00Z",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-06-18",
+          "changes": "Initial MVP release with testimonials carousel component",
+          "breaking": false
+        }
+      ],
+      "variants": [
+        {
+          "id": "variant_testimonials_carousel",
+          "name": "Carousel",
+          "description": "Slide-based carousel view",
+          "layout": "carousel"
+        },
+        {
+          "id": "variant_testimonials_stack",
+          "name": "Stacked Grid",
+          "description": "Grid stack view of testimonials",
+          "layout": "grid-stack"
+        }
+      ],
+      "dependencies": {
+        "componentDependencies": [],
+        "pluginDependencies": ["acf"],
+        "themeDependencies": ["scope-wp-theme"],
+        "cptDependencies": ["testimonial"],
+        "taxonomyDependencies": []
+      },
+      "wordpress": {
+        "acfFieldGroup": {
+          "id": "fg_testimonials_section",
+          "title": "Testimonials Section",
+          "location": "page == any",
+          "position": "normal",
+          "style": "default",
+          "labelPlacement": "top",
+          "instructionPlacement": "label",
+          "fields": [
+            {
+              "id": "f_testimonials_section_title",
+              "name": "section_title",
+              "type": "text",
+              "label": "Section Title",
+              "instructions": "Heading for testimonials section",
+              "required": false,
+              "generationHint": "headline_field",
+              "example": "What Our Clients Say",
+              "maxLength": 100,
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Section heading",
+                "confidence": 0.95
+              }
+            },
+            {
+              "id": "f_testimonials_count",
+              "name": "testimonials_to_show",
+              "type": "number",
+              "label": "Testimonials to Display",
+              "instructions": "Number of testimonials in carousel (2-10)",
+              "required": false,
+              "default": 3,
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Display count",
+                "confidence": 0.90
+              }
+            },
+            {
+              "id": "f_testimonials_autoplay",
+              "name": "autoplay",
+              "type": "true_false",
+              "label": "Enable Autoplay",
+              "instructions": "Automatically cycle through testimonials",
+              "required": false,
+              "default": 1,
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Behavior configuration",
+                "confidence": 0.92
+              }
+            },
+            {
+              "id": "f_testimonials_autoplay_speed",
+              "name": "autoplay_speed",
+              "type": "number",
+              "label": "Autoplay Speed (ms)",
+              "instructions": "Milliseconds between slide transitions (3000-10000)",
+              "required": false,
+              "default": 5000,
+              "conditional": "autoplay == 1",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Animation timing",
+                "confidence": 0.90
+              }
+            },
+            {
+              "id": "f_testimonials_show_rating",
+              "name": "show_rating",
+              "type": "true_false",
+              "label": "Show Star Ratings",
+              "instructions": "Display star ratings if available",
+              "required": false,
+              "default": 1,
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Display option",
+                "confidence": 0.92
+              }
+            }
+          ],
+          "confidence": 0.95,
+          "editability": {
+            "editable": true,
+            "editableFields": [
+              "section_title",
+              "testimonials_to_show",
+              "autoplay",
+              "autoplay_speed",
+              "show_rating"
+            ]
+          }
+        },
+        "templateFile": "template-parts/testimonials-carousel.php",
+        "cptName": "testimonial",
+        "cptQuery": {
+          "postsPerPage": 3,
+          "orderBy": "rand",
+          "order": "DESC"
+        }
+      },
+      "generation": {
+        "cssFile": "assets/css/components/testimonials-carousel.css",
+        "jsFile": "assets/js/components/testimonials-carousel.js",
+        "generateACF": true,
+        "generateTemplate": true,
+        "generateCSS": true,
+        "generateJS": true,
+        "generateValidation": true,
+        "strategies": {
+          "acfGeneration": "Create field group for carousel config (autoplay, speed, display options)",
+          "templateGeneration": "Use WP_Query with randomization to fetch Testimonial CPT",
+          "cssGeneration": "CSS for carousel/slider layout with responsive design",
+          "jsGeneration": "Vanilla JS carousel with autoplay, navigation, and transition effects"
+        }
+      },
+      "styles": {
+        "baseClass": "testimonials-carousel",
+        "layout": "carousel",
+        "responsive": {
+          "mobile": { "slides_visible": "1", "gap": "16px", "padding": "20px" },
+          "tablet": { "slides_visible": "1", "gap": "20px", "padding": "30px" },
+          "desktop": { "slides_visible": "1", "gap": "24px", "padding": "40px" }
+        },
+        "spacing": {
+          "marginBottom": "60px",
+          "marginTop": "20px"
+        }
+      },
+      "mockupMapping": {
+        "elementName": "Testimonials Carousel",
+        "figmaComponentId": "testimonials_carousel_001",
+        "layers": [
+          {
+            "layerName": "Section Title",
+            "acfField": "section_title",
+            "cssSelector": ".testimonials-title",
+            "cssProperty": "content"
+          },
+          {
+            "layerName": "Carousel Container",
+            "cssSelector": ".testimonials-carousel-container",
+            "cssProperty": "overflow"
+          }
+        ],
+        "layout": {
+          "type": "carousel",
+          "columns": 1,
+          "gap": "24px"
+        },
+        "cardMapping": {
+          "figmaComponentId": "testimonial_card_001",
+          "layers": [
+            {
+              "layerName": "Quote Text",
+              "acfField": "testimonial_text",
+              "cssProperty": "content"
+            },
+            {
+              "layerName": "Author Name",
+              "acfField": "author_name",
+              "cssProperty": "content"
+            },
+            {
+              "layerName": "Author Role",
+              "acfField": "author_role",
+              "cssProperty": "content"
+            },
+            {
+              "layerName": "Star Rating",
+              "acfField": "rating",
+              "cssProperty": "content"
+            }
+          ]
+        }
+      },
+      "adr": {
+        "adr_001_testimonials_cpt": {
+          "title": "Testimonials as Custom Post Type",
+          "status": "approved",
+          "context": "Need flexible management of client testimonials",
+          "decision": "Create non-public Testimonial CPT managed in WordPress admin",
+          "consequences": [
+            "Testimonials managed entirely in WordPress",
+            "Easy to add/remove testimonials",
+            "Reusable across multiple page sections",
+            "Non-public (not visible in archives)"
+          ],
+          "alternatives": [
+            "Testimonials as repeater field",
+            "Testimonials as separate plugin"
+          ],
+          "decisionDate": "2026-06-18",
+          "decisionMaker": "claude-sonnet-4.6"
+        },
+        "adr_002_carousel_js": {
+          "title": "Vanilla JS Carousel Implementation",
+          "status": "approved",
+          "context": "Need lightweight carousel without external dependencies",
+          "decision": "Implement carousel with vanilla JavaScript and CSS animations",
+          "consequences": [
+            "No jQuery or plugin dependencies",
+            "Lightweight and performant",
+            "Full control over behavior",
+            "Requires custom JS maintenance"
+          ],
+          "alternatives": [
+            "Swiper.js library",
+            "Slick carousel",
+            "CSS-only carousel"
+          ],
+          "decisionDate": "2026-06-18",
+          "decisionMaker": "claude-sonnet-4.6"
+        }
+      }
+    },
+    "comp_cta_primary": {
+      "id": "comp_cta_primary",
+      "libraryVersion": "1.0.0",
+      "name": "CTA - Primary",
+      "type": "cta",
+      "category": "section",
+      "description": "Full-width call-to-action section with headline, description, and prominent button. Used for lead capture and conversion focus.",
+      "stability": "stable",
+      "released": "2026-06-18T00:00:00Z",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-06-18",
+          "changes": "Initial MVP release with primary CTA component",
+          "breaking": false
+        }
+      ],
+      "variants": [
+        {
+          "id": "variant_cta_primary_dark",
+          "name": "Dark CTA",
+          "description": "Dark background CTA",
+          "layout": "flex-column-center-dark"
+        },
+        {
+          "id": "variant_cta_primary_light",
+          "name": "Light CTA",
+          "description": "Light background CTA",
+          "layout": "flex-column-center-light"
+        }
+      ],
+      "dependencies": {
+        "componentDependencies": [],
+        "pluginDependencies": ["acf"],
+        "themeDependencies": ["scope-wp-theme"],
+        "cptDependencies": [],
+        "taxonomyDependencies": []
+      },
+      "wordpress": {
+        "acfFieldGroup": {
+          "id": "fg_cta_primary",
+          "title": "CTA - Primary",
+          "location": "page == any",
+          "position": "normal",
+          "style": "default",
+          "labelPlacement": "top",
+          "instructionPlacement": "label",
+          "fields": [
+            {
+              "id": "f_cta_headline",
+              "name": "headline",
+              "type": "text",
+              "label": "Headline",
+              "instructions": "Main CTA headline",
+              "required": true,
+              "generationHint": "headline_field",
+              "example": "Ready to Get Started?",
+              "maxLength": 100,
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Call-to-action text",
+                "confidence": 0.95
+              }
+            },
+            {
+              "id": "f_cta_description",
+              "name": "description",
+              "type": "textarea",
+              "label": "Description",
+              "instructions": "Supporting text below headline",
+              "required": false,
+              "generationHint": "content_field",
+              "example": "Contact us today for a free consultation",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Supporting message",
+                "confidence": 0.90
+              }
+            },
+            {
+              "id": "f_cta_button_text",
+              "name": "button_text",
+              "type": "text",
+              "label": "Button Text",
+              "instructions": "CTA button label",
+              "required": true,
+              "generationHint": "text_field",
+              "example": "Contact Us",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Button label",
+                "confidence": 0.95
+              }
+            },
+            {
+              "id": "f_cta_button_url",
+              "name": "button_url",
+              "type": "text",
+              "label": "Button URL",
+              "instructions": "CTA button destination URL",
+              "required": true,
+              "generationHint": "url_field",
+              "example": "/contact",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Button target",
+                "confidence": 0.95
+              }
+            },
+            {
+              "id": "f_cta_background_color",
+              "name": "background_color",
+              "type": "color_picker",
+              "label": "Background Color",
+              "instructions": "Section background color",
+              "required": false,
+              "default": "#2563eb",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Design token",
+                "designTokenRef": "colors.primary.600",
+                "confidence": 0.98
+              }
+            },
+            {
+              "id": "f_cta_text_color",
+              "name": "text_color",
+              "type": "color_picker",
+              "label": "Text Color",
+              "instructions": "Text color overlay",
+              "required": false,
+              "default": "#ffffff",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Design token",
+                "designTokenRef": "colors.neutral.50",
+                "confidence": 0.98
+              }
+            }
+          ],
+          "confidence": 0.96,
+          "editability": {
+            "editable": true,
+            "editableFields": [
+              "headline",
+              "description",
+              "button_text",
+              "button_url",
+              "background_color",
+              "text_color"
+            ]
+          }
+        },
+        "templateFile": "template-parts/cta-primary.php",
+        "cptName": "",
+        "cptQuery": null
+      },
+      "generation": {
+        "cssFile": "assets/css/components/cta-primary.css",
+        "jsFile": "assets/js/components/cta-primary.js",
+        "generateACF": true,
+        "generateTemplate": true,
+        "generateCSS": true,
+        "generateJS": false,
+        "generateValidation": true,
+        "strategies": {
+          "acfGeneration": "Create field group with color picker for design customization",
+          "templateGeneration": "Use get_field() to retrieve and display CTA content",
+          "cssGeneration": "Flexbox centered layout with responsive padding and typography",
+          "jsGeneration": "Optional: Analytics tracking for button clicks"
+        }
+      },
+      "styles": {
+        "baseClass": "cta-primary",
+        "layout": "flex-column-center",
+        "responsive": {
+          "mobile": { "padding": "40px 20px", "fontSize": "18px" },
+          "tablet": { "padding": "60px 30px", "fontSize": "20px" },
+          "desktop": { "padding": "80px 40px", "fontSize": "24px" }
+        },
+        "spacing": {
+          "marginBottom": "0",
+          "marginTop": "20px"
+        }
+      },
+      "mockupMapping": {
+        "elementName": "CTA Section",
+        "figmaComponentId": "cta_primary_001",
+        "layers": [
+          {
+            "layerName": "Background",
+            "acfField": "background_color",
+            "cssProperty": "background-color"
+          },
+          {
+            "layerName": "Headline",
+            "acfField": "headline",
+            "cssSelector": ".cta-headline",
+            "cssProperty": "content"
+          },
+          {
+            "layerName": "Description",
+            "acfField": "description",
+            "cssSelector": ".cta-description",
+            "cssProperty": "content"
+          },
+          {
+            "layerName": "Button",
+            "acfField": "button_text",
+            "cssSelector": ".cta-button",
+            "cssProperty": "content"
+          }
+        ],
+        "layout": {
+          "type": "flex-column",
+          "columns": 1,
+          "gap": "20px"
+        }
+      },
+      "adr": {
+        "adr_001_cta_not_cpt": {
+          "title": "CTA as ACF-only Section (not CPT)",
+          "status": "approved",
+          "context": "CTA is typically unique per page, not reused across multiple instances",
+          "decision": "Implement CTA as ACF field group only, no separate CPT",
+          "consequences": [
+            "One CTA per page instance",
+            "Simpler data model",
+            "Faster queries",
+            "Limited to page-level CTA"
+          ],
+          "alternatives": [
+            "CTA as CPT",
+            "Hardcoded CTA",
+            "CTA settings in theme customizer"
+          ],
+          "decisionDate": "2026-06-18",
+          "decisionMaker": "claude-sonnet-4.6"
+        },
+        "adr_002_cta_variants": {
+          "title": "CTA Color Variants via ACF",
+          "status": "approved",
+          "context": "Different pages need different CTA styling",
+          "decision": "Support color variants through ACF color picker fields",
+          "consequences": [
+            "Editors control CTA colors without code",
+            "Full color customization",
+            "Enforces design system via default values",
+            "Requires design tokens documentation"
+          ],
+          "alternatives": [
+            "CSS class variants",
+            "Fixed color palette"
+          ],
+          "decisionDate": "2026-06-18",
+          "decisionMaker": "claude-sonnet-4.6"
+        }
+      }
+    },
+    "comp_contact_form": {
+      "id": "comp_contact_form",
+      "libraryVersion": "1.0.0",
+      "name": "Contact Form",
+      "type": "contact_form",
+      "category": "form",
+      "description": "Embedded contact form with name, email, message fields. Server-side validation, spam protection, and email notifications.",
+      "stability": "stable",
+      "released": "2026-06-18T00:00:00Z",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-06-18",
+          "changes": "Initial MVP release with contact form component",
+          "breaking": false
+        }
+      ],
+      "variants": [
+        {
+          "id": "variant_contact_form_standard",
+          "name": "Standard Form",
+          "description": "Standard contact form layout",
+          "layout": "form-vertical"
+        }
+      ],
+      "dependencies": {
+        "componentDependencies": [],
+        "pluginDependencies": ["acf"],
+        "themeDependencies": ["scope-wp-theme"],
+        "cptDependencies": [],
+        "taxonomyDependencies": []
+      },
+      "wordpress": {
+        "acfFieldGroup": {
+          "id": "fg_contact_form",
+          "title": "Contact Form",
+          "location": "page == any",
+          "position": "normal",
+          "style": "default",
+          "labelPlacement": "top",
+          "instructionPlacement": "label",
+          "fields": [
+            {
+              "id": "f_contact_form_title",
+              "name": "form_title",
+              "type": "text",
+              "label": "Form Title",
+              "instructions": "Heading above contact form",
+              "required": false,
+              "generationHint": "headline_field",
+              "example": "Get In Touch",
+              "maxLength": 100,
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Form heading",
+                "confidence": 0.95
+              }
+            },
+            {
+              "id": "f_contact_form_description",
+              "name": "form_description",
+              "type": "textarea",
+              "label": "Form Description",
+              "instructions": "Text above the form",
+              "required": false,
+              "generationHint": "content_field",
+              "example": "Have questions? We'd love to hear from you.",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Form introduction",
+                "confidence": 0.90
+              }
+            },
+            {
+              "id": "f_contact_form_recipient_email",
+              "name": "recipient_email",
+              "type": "email",
+              "label": "Recipient Email",
+              "instructions": "Email address to receive form submissions",
+              "required": true,
+              "generationHint": "email_field",
+              "example": "contact@acme.com",
+              "dataSourceMetadata": {
+                "source": "manual",
+                "editable": true,
+                "editableReason": "Contact destination",
+                "confidence": 1.0
+              }
+            },
+            {
+              "id": "f_contact_form_success_message",
+              "name": "success_message",
+              "type": "textarea",
+              "label": "Success Message",
+              "instructions": "Message shown after successful submission",
+              "required": false,
+              "generationHint": "content_field",
+              "example": "Thank you! We'll be in touch soon.",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "User feedback message",
+                "confidence": 0.92
+              }
+            },
+            {
+              "id": "f_contact_form_fields",
+              "name": "form_fields",
+              "type": "checkbox",
+              "label": "Form Fields to Display",
+              "instructions": "Which fields to include in the form",
+              "required": true,
+              "choices": {
+                "name": "Name",
+                "email": "Email",
+                "phone": "Phone",
+                "company": "Company",
+                "message": "Message"
+              },
+              "default": ["name", "email", "message"],
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Form customization",
+                "confidence": 0.93
+              }
+            },
+            {
+              "id": "f_contact_form_enable_honeypot",
+              "name": "enable_honeypot",
+              "type": "true_false",
+              "label": "Enable Honeypot Spam Protection",
+              "instructions": "Add hidden honeypot field to prevent bots",
+              "required": false,
+              "default": 1,
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Security feature",
+                "confidence": 0.95
+              }
+            },
+            {
+              "id": "f_contact_form_button_text",
+              "name": "button_text",
+              "type": "text",
+              "label": "Submit Button Text",
+              "instructions": "Text on submit button",
+              "required": false,
+              "default": "Send Message",
+              "generationHint": "text_field",
+              "dataSourceMetadata": {
+                "source": "ai_synthesis",
+                "editable": true,
+                "editableReason": "Button label",
+                "confidence": 0.92
+              }
+            }
+          ],
+          "confidence": 0.94,
+          "editability": {
+            "editable": true,
+            "editableFields": [
+              "form_title",
+              "form_description",
+              "recipient_email",
+              "success_message",
+              "form_fields",
+              "enable_honeypot",
+              "button_text"
+            ]
+          }
+        },
+        "templateFile": "template-parts/contact-form.php",
+        "cptName": "",
+        "cptQuery": {}
+      },
+      "generation": {
+        "cssFile": "assets/css/components/contact-form.css",
+        "jsFile": "assets/js/components/contact-form.js",
+        "generateACF": true,
+        "generateTemplate": true,
+        "generateCSS": true,
+        "generateJS": true,
+        "generateValidation": true,
+        "strategies": {
+          "acfGeneration": "Create field group with all form configuration and validation rules",
+          "templateGeneration": "Use ACF to render form fields with nonces and honeypot",
+          "cssGeneration": "Form styling with input fields, labels, responsive layout",
+          "jsGeneration": "Client-side validation, loading states, and error display"
+        }
+      },
+      "styles": {
+        "baseClass": "contact-form",
+        "layout": "form-vertical",
+        "responsive": {
+          "mobile": { "max_width": "100%", "padding": "20px", "gap": "16px" },
+          "tablet": { "max_width": "100%", "padding": "30px", "gap": "20px" },
+          "desktop": { "max_width": "600px", "padding": "40px", "gap": "24px" }
+        },
+        "spacing": {
+          "marginBottom": "60px",
+          "marginTop": "20px"
+        }
+      },
+      "mockupMapping": {
+        "elementName": "Contact Form Section",
+        "figmaComponentId": "contact_form_001",
+        "layers": [
+          {
+            "layerName": "Form Title",
+            "acfField": "form_title",
+            "cssSelector": ".form-title",
+            "cssProperty": "content"
+          },
+          {
+            "layerName": "Form Container",
+            "cssSelector": ".contact-form-container",
+            "cssProperty": "display"
+          },
+          {
+            "layerName": "Submit Button",
+            "acfField": "button_text",
+            "cssSelector": ".form-submit",
+            "cssProperty": "content"
+          }
+        ],
+        "layout": {
+          "type": "form-vertical",
+          "columns": 1,
+          "gap": "20px"
+        }
+      },
+      "adr": {
+        "adr_001_contact_form_not_cpt": {
+          "title": "Contact Form as ACF-only Component",
+          "status": "approved",
+          "context": "Contact form is configuration-driven, submissions don't need to be stored as posts",
+          "decision": "Implement form as ACF field group only, with submissions sent via email",
+          "consequences": [
+            "Simpler implementation",
+            "Form submissions sent via email (not stored in DB by default)",
+            "Can add email logging later if needed",
+            "Faster processing"
+          ],
+          "alternatives": [
+            "Contact form as CPT",
+            "Form builder plugin like Gravity Forms",
+            "Third-party form service"
+          ],
+          "decisionDate": "2026-06-18",
+          "decisionMaker": "claude-sonnet-4.6"
+        },
+        "adr_002_form_validation": {
+          "title": "Server-side Validation with Honeypot",
+          "status": "approved",
+          "context": "Need spam protection and reliable validation",
+          "decision": "Implement server-side validation with optional honeypot field",
+          "consequences": [
+            "Better spam protection",
+            "Reliable validation regardless of client JS",
+            "Nonce verification for CSRF",
+            "Honeypot field invisible to users but catches bots"
+          ],
+          "alternatives": [
+            "Client-side validation only",
+            "reCAPTCHA integration",
+            "Akismet plugin"
+          ],
+          "decisionDate": "2026-06-18",
+          "decisionMaker": "claude-sonnet-4.6"
+        }
+      }
+    }
+  }
+}
